@@ -20,9 +20,8 @@ export const professionalExperienceEn = [
     period: "July 2021 - Present",
     stack: ["Angular 15+", "TypeScript", "TailwindCSS", "NGXS", "Python", "Scrapy", "Redis", "SQS", "AWS", "Docker"],
     descriptions: [
-      "Development and implementation of new features in Angular 15+, using TailwindCSS for responsive design and NGXS for efficient application state management.",
-      "Creation of an automated web scraping system with Python, Scrapy, Redis, SQS and use of proxies to collect and structure guest reviews from online travel agency platforms.",
-      "Deployment of applications in production environments through Docker containers on AWS (ECS/ECR), ensuring scalability, portability and consistency across environments."
+      "I build features in Angular and manage application state with NGXS.",
+      "I also deploy Docker containers to AWS using ECS and ECR."
     ]
   },
   {
@@ -31,9 +30,8 @@ export const professionalExperienceEn = [
     period: "September 2020 - June 2021",
     stack: ["Angular 11+", "WebSockets", "RxJS", "Bootstrap", "SCSS"],
     descriptions: [
-      "Development of frontend modules in Angular 11+, with Bootstrap and SCSS styles, focused on scalability and component reusability within a monorepo shared between two projects.",
-      "Implementation of interactive dashboards and dynamic real-time report generation, integrating data from multiple services using WebSockets for live updates.",
-      "Maintenance and support of production applications, including bug fixes, performance optimization and continuous improvements."
+      "I worked on two applications in a shared repository, building reusable components and live reports.",
+      "I also investigated production bugs and fixed performance issues."
     ]
   },
   {
@@ -42,9 +40,7 @@ export const professionalExperienceEn = [
     period: "April 2019 - September 2020",
     stack: ["Angular 8+", "Bootstrap", "HTML/SCSS", "Node.js", "Ericsson EOC"],
     descriptions: [
-      "Development with Angular 8+, Bootstrap 4 and HTML/SCSS, integrating order management functionalities through Ericsson Order Care (EOC).",
-      "Development and maintenance of a BFF (Backend for Frontend), optimizing communication between frontend and backend services, and facilitating a scalable and decoupled architecture.",
-      "Integration and collaborative work through tools such as Jira, Confluence and agile methodologies (Scrum/Kanban)."
+      "I built order management screens in Angular and Bootstrap and maintained the service connecting them to Ericsson Order Care."
     ]
   }
 ];
@@ -67,24 +63,27 @@ export const educationDataEn = [
 export const projectsDataEn = [
   {
     id: "myhotel-scraping",
-    title: "MyHotel Scraping Engine",
-    description: "Automated web scraping system that collects and structures guest reviews from 12+ OTA platforms in real time. Processes 50,000+ reviews/day using rotating proxies and AWS SQS queues.",
+    company: "MyHotel",
+    title: "Guest reviews",
+    description: "I built a system that processes over 50,000 reviews a day from at least 12 travel platforms. I used Scrapy to collect comments and Amazon SQS queues to distribute the work.",
     stack: ["Python", "Scrapy", "Redis", "SQS", "AWS", "Docker"],
     icon: "scraping",
     highlights: ["50,000+ reviews/day", "12+ OTA platforms", "Rotating proxies"]
   },
   {
     id: "miningtag-dashboards",
-    title: "MiningTag Dashboards",
-    description: "Interactive real-time dashboards for mining fleet monitoring. Shared monorepo with reusable components and updates via WebSockets.",
+    company: "MiningTag",
+    title: "Live fleet monitoring",
+    description: "I built dashboards that let mining teams track vehicles without refreshing the page. Updates arrived over WebSockets and we shared Angular components across two applications.",
     stack: ["Angular 11+", "WebSockets", "RxJS", "Bootstrap", "SCSS"],
     icon: "dashboard",
     highlights: ["Real-time", "WebSockets", "Monorepo"]
   },
   {
     id: "readiness-bff",
-    title: "Readiness IT BFF",
-    description: "Backend for Frontend optimizing communication between Angular applications and legacy telecommunications services. Decoupled and scalable architecture.",
+    company: "Readiness IT",
+    title: "Service orders",
+    description: "I connected the Angular interface to Ericsson Order Care and maintained the Node.js service that gathers the data each order management screen needs.",
     stack: ["Angular 8+", "Node.js", "Ericsson EOC", "Bootstrap"],
     icon: "architecture",
     highlights: ["Decoupled architecture", "Scalable", "Ericsson EOC"]

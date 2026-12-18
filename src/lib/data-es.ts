@@ -20,9 +20,8 @@ export const professionalExperienceEs = [
     period: "Julio 2021 - Actualidad",
     stack: ["Angular 15+", "TypeScript", "TailwindCSS", "NGXS", "Python", "Scrapy", "Redis", "SQS", "AWS", "Docker"],
     descriptions: [
-      "Desarrollo e implementación de nuevas funcionalidades en Angular 15+, utilizando TailwindCSS para el diseño responsivo y NGXS para la gestión eficiente del estado de la aplicación.",
-      "Creación de un sistema de web scraping automatizado con Python, Scrapy, Redis, SQS y uso de proxies para recolectar y estructurar opiniones de huéspedes desde plataformas de agencias de viaje online.",
-      "Despliegue de aplicaciones en entornos de producción mediante contenedores Docker sobre AWS (ECS/ECR), garantizando escalabilidad, portabilidad y consistencia en los entornos."
+      "Desarrollo nuevas funciones en Angular y gestiono el estado de la aplicación con NGXS.",
+      "También me encargo de desplegar los contenedores de Docker en AWS con ECS y ECR."
     ]
   },
   {
@@ -31,9 +30,8 @@ export const professionalExperienceEs = [
     period: "Septiembre 2020 - Junio 2021",
     stack: ["Angular 11+", "WebSockets", "RxJS", "Bootstrap", "SCSS"],
     descriptions: [
-      "Desarrollo de módulos frontend en Angular 11+, con estilos en Bootstrap y SCSS, enfocados en la escalabilidad y reutilización de componentes dentro de un monorepo compartido entre dos proyectos.",
-      "Implementación de dashboards interactivos y generación de reportes dinámicos en tiempo real, integrando datos desde múltiples servicios mediante el uso de WebSockets para actualizaciones en vivo.",
-      "Mantenimiento y soporte de aplicaciones en producción, incluyendo la corrección de errores, optimización de rendimiento y mejoras continuas."
+      "Trabajé en dos aplicaciones que compartían un repositorio. Desarrollé componentes reutilizables y reportes que se actualizaban en vivo.",
+      "En producción, investigaba errores y corregía problemas de rendimiento."
     ]
   },
   {
@@ -42,9 +40,7 @@ export const professionalExperienceEs = [
     period: "Abril 2019 - Septiembre 2020",
     stack: ["Angular 8+", "Bootstrap", "HTML/SCSS", "Node.js", "Ericsson EOC"],
     descriptions: [
-      "Desarrollo con Angular 8+, Bootstrap 4 y HTML/SCSS, integrando funcionalidades de gestión de órdenes a través de Ericsson Order Care (EOC).",
-      "Desarrollo y mantenimiento de un BFF (Backend for Frontend), optimizando la comunicación entre el frontend y los servicios backend, y facilitando una arquitectura escalable y desacoplada.",
-      "Integración y trabajo colaborativo mediante herramientas como Jira, Confluence y metodologías ágiles (Scrum/Kanban)."
+      "Desarrollé las pantallas de gestión de órdenes con Angular y Bootstrap. También mantuve el servicio que las conectaba con Ericsson Order Care."
     ]
   }
 ];
@@ -67,24 +63,27 @@ export const educationDataEs = [
 export const projectsDataEs = [
   {
     id: "myhotel-scraping",
-    title: "MyHotel Scraping Engine",
-    description: "Sistema automatizado de web scraping que recolecta y estructura opiniones de huéspedes desde 12+ plataformas OTAs en tiempo real. Procesa +50,000 reviews/día usando proxies rotativos y colas AWS SQS.",
+    company: "MyHotel",
+    title: "Reseñas de huéspedes",
+    description: "Creé un sistema que procesa más de 50.000 reseñas al día de al menos 12 plataformas de viaje. Usé Scrapy para extraer los comentarios y colas de Amazon SQS para distribuir el trabajo.",
     stack: ["Python", "Scrapy", "Redis", "SQS", "AWS", "Docker"],
     icon: "scraping",
     highlights: ["50,000+ reviews/día", "12+ plataformas OTAs", "Proxies rotativos"]
   },
   {
     id: "miningtag-dashboards",
-    title: "MiningTag Dashboards",
-    description: "Dashboards interactivos en tiempo real para monitoreo de flotas mineras. Monorepo compartido con componentes reutilizables y actualización vía WebSockets.",
+    company: "MiningTag",
+    title: "Flotas mineras en vivo",
+    description: "Desarrollé paneles para seguir la flota sin tener que recargar la página. Los datos llegaban por WebSockets y compartíamos los componentes de Angular entre dos aplicaciones.",
     stack: ["Angular 11+", "WebSockets", "RxJS", "Bootstrap", "SCSS"],
     icon: "dashboard",
     highlights: ["Tiempo real", "WebSockets", "Monorepo"]
   },
   {
     id: "readiness-bff",
-    title: "Readiness IT BFF",
-    description: "Backend for Frontend optimizando la comunicación entre aplicaciones Angular y servicios legacy de telecomunicaciones. Arquitectura desacoplada y escalable.",
+    company: "Readiness IT",
+    title: "Órdenes de servicio",
+    description: "Conecté la interfaz de Angular con Ericsson Order Care. En Node.js mantuve el servicio que reúne los datos que necesita cada pantalla para gestionar las órdenes.",
     stack: ["Angular 8+", "Node.js", "Ericsson EOC", "Bootstrap"],
     icon: "architecture",
     highlights: ["Arquitectura desacoplada", "Escalable", "Ericsson EOC"]

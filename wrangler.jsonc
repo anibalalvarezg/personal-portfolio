@@ -1,0 +1,9 @@
+{
+  "$schema": "https://unpkg.com/wrangler@4.175.0/config-schema.json",
+  "name": "personal-portfolio",
+  "compatibility_date": "2026-12-18",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}

@@ -1,129 +1,32 @@
 "use client"
 
-import type { ReactNode } from "react"
-import { useRef } from "react"
-import { motion, useInView } from "framer-motion"
 import { useLocalizedData } from "@/lib/use-localized-data"
 import { useI18n } from "@/lib/i18n"
-import { Badge } from "@/components/ui/badge"
-import { Globe, BarChart3, Network } from "lucide-react"
-
-const iconMap: Record<string, ReactNode> = {
-  scraping: <Globe className="w-8 h-8" />,
-  dashboard: <BarChart3 className="w-8 h-8" />,
-  architecture: <Network className="w-8 h-8" />,
-}
-
-interface ProjectCardProps {
-  project: {
-    id: string
-    title: string
-    description: string
-    stack: string[]
-    icon: string
-    highlights: string[]
-  }
-  index: number
-  isInView: boolean
-}
-
-function ProjectCard({ project, index, isInView }: ProjectCardProps) {
-  const baseClasses = "relative h-full p-6 rounded-2xl bg-[#0f172a] border border-[rgba(148,163,184,0.1)]"
-  const content = (
-    <>
-      <div className="mb-4 p-3 rounded-xl bg-[rgba(6,182,212,0.1)] text-[#06b6d4] w-fit group-hover:bg-[rgba(6,182,212,0.2)] transition-colors">
-        {iconMap[project.icon] || <Globe className="w-8 h-8" />}
-      </div>
-
-      <h3 className="text-xl font-bold text-[#e2e8f0] mb-2">
-        {project.title}
-      </h3>
-
-      <p className="text-sm text-[#94a3b8] leading-relaxed mb-4">
-        {project.description}
-      </p>
-
-      <div className="mb-4 flex flex-wrap gap-2">
-        {project.highlights.map((highlight) => (
-          <span
-            key={highlight}
-            className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-[rgba(6,182,212,0.1)] text-[#06b6d4]"
-          >
-            {highlight}
-          </span>
-        ))}
-      </div>
-
-      <div className="flex flex-wrap gap-2">
-        {project.stack.map((tech) => (
-          <Badge
-            key={tech}
-            variant="outline"
-            className="text-xs bg-[rgba(148,163,184,0.05)] border-[rgba(148,163,184,0.1)] text-[#94a3b8] hover:text-[#e2e8f0] hover:border-[rgba(6,182,212,0.3)] transition-colors"
-          >
-            {tech}
-          </Badge>
-        ))}
-      </div>
-    </>
-  )
-
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 40 }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{
-        duration: 0.7,
-        delay: index * 0.15,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      className="h-full"
-    >
-      <div className={baseClasses}>
-        {content}
-      </div>
-    </motion.article>
-  )
-}
+import { ProjectPrint } from "@/components/project-print"
 
 export function Projects() {
   const { projectsData } = useLocalizedData()
   const { t } = useI18n()
-  const ref = useRef<HTMLElement>(null)
-  const isInView = useInView(ref, { once: true, margin: "-100px" })
 
   return (
-    <section
-      id="proyectos"
-      ref={ref}
-      className="py-24 md:py-32"
-      aria-labelledby="projects-heading"
-    >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          animate={isInView ? { opacity: 1, x: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="flex items-center gap-3 mb-12"
-        >
-          <h2 id="projects-heading" className="text-3xl md:text-4xl font-bold tracking-tight text-[#e2e8f0]">
-            {t("projects.title")}
-          </h2>
-          <div className="h-1 flex-1 max-w-20 bg-gradient-to-r from-[#06b6d4] to-transparent rounded-full" aria-hidden="true" />
-        </motion.div>
-
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projectsData.map((project, index) => (
-            <ProjectCard
-              key={project.id}
-              project={project as ProjectCardProps["project"]}
-              index={index}
-              isInView={isInView}
-            />
-          ))}
-        </div>
+    <section id="proyectos" aria-labelledby="projects-heading" className="mx-auto max-w-6xl px-6 pt-8 pb-12 md:pt-0 lg:px-8">
+      <h2 id="projects-heading" className="mb-6 text-3xl md:text-4xl">{t("projects.title")}</h2>
+      <div className="divide-y border-y">
+        {projectsData.map(project => (
+          <article key={project.id} className="grid grid-cols-[1fr_auto] items-center gap-5 py-8 md:grid-cols-[auto_1fr] md:gap-x-12 md:gap-y-3 lg:grid-cols-[auto_1fr_2fr]">
+            <div className="md:col-start-2 md:row-start-1">
+              <p className="mb-2 font-mono text-sm text-primary">{project.company}</p>
+              <h3 className="text-xl font-semibold leading-tight text-balance lg:text-2xl">{project.title}</h3>
+            </div>
+            <div className="md:col-start-1 md:row-span-2 md:row-start-1 lg:row-span-1">
+              <ProjectPrint id={project.id} />
+            </div>
+            <div className="col-span-full space-y-3 md:col-start-2 md:col-end-3 md:row-start-2 lg:col-start-3 lg:col-end-4 lg:row-start-1">
+              <p className="leading-relaxed">{project.description}</p>
+              <p className="text-sm leading-relaxed text-muted-foreground">{project.stack.join(" · ")}</p>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   )

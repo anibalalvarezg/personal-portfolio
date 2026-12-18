@@ -2,7 +2,7 @@
   "nav": {
     "projects": "Projects",
     "publications": "Publications",
-    "skills": "Tech Stack",
+    "skills": "Tools",
     "experience": "Experience",
     "about": "About",
     "contact": "Contact",
@@ -11,29 +11,33 @@
     "closeMenu": "Close menu"
   },
   "hero": {
+    "focus": "At MyHotel, I build the screens where hotel teams read guest feedback. I also wrote the system that collects those reviews from travel sites.",
     "title": "Computer Engineer",
     "ctaCv": "Download CV",
-    "ctaProjects": "View Projects",
+    "ctaProjects": "View projects",
     "scrollDown": "Scroll down"
   },
   "about": {
     "title": "About Me",
     "educationTitle": "Education",
     "interestsTitle": "Areas of Interest",
-    "summary": "Frontend developer with a background in data engineering. Specialized in building scalable SaaS applications, distributed scraping systems, and real-time dashboards. Diploma in Data Science & AI (2025)."
+    "summary": "I started in telecom, building order management tools in Angular. In mining, I worked with live fleet data. Today I split my time between frontend development and data processing in Python.",
+    "languages": "Languages",
+    "proficiency": "Native Spanish and professional English."
   },
   "experience": {
-    "title": "Professional Experience"
+    "title": "Experience"
   },
   "projects": {
-    "title": "Featured Projects",
+    "title": "Projects",
     "highlights": "Highlights"
   },
   "publications": {
-    "title": "Publications"
+    "title": "Publications",
+    "intro": "How do you divide a city into districts to manage a bike-sharing system? We explored that question in these two papers."
   },
   "skills": {
-    "title": "Tech Stack",
+    "title": "Tools",
     "otherTitle": "Other technologies"
   },
   "education": {
@@ -64,6 +68,7 @@
     "english": "Switch to English"
   },
   "footer": {
+    "backToTop": "Back to top",
     "navigation": "Navigation",
     "social": "Social",
     "summary": "Frontend developer specializing in scalable SaaS applications and distributed scraping systems.",

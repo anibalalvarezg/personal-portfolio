@@ -8,26 +8,12 @@ import { siteUrl } from "@/lib/site";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-// Register GSAP plugins once globally
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
-
 const inter = localFont({
   src: "./fonts/inter-latin.woff2",
   weight: "100 900",
   display: "swap",
   preload: true,
   variable: "--font-inter",
-});
-
-const spaceGrotesk = localFont({
-  src: "./fonts/space-grotesk-latin.woff2",
-  weight: "400 700",
-  display: "swap",
-  preload: true,
-  variable: "--font-space-grotesk",
 });
 
 export const metadata: Metadata = {
@@ -90,12 +76,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className="dark scroll-smooth" suppressHydrationWarning>
-      <body className={`${inter.variable} ${spaceGrotesk.variable} antialiased bg-[#0a0a0a] text-[#e2e8f0]`}>
+    <html lang="es" suppressHydrationWarning>
+      <body className={`${inter.variable} antialiased`}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
-          enableSystem={false}
+          defaultTheme="system"
+          enableSystem
           disableTransitionOnChange
         >
           <I18nProvider>

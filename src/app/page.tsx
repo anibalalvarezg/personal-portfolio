@@ -20,8 +20,8 @@ export default function Home() {
           <Experience />
           <About />
           <Contact />
-          <Footer />
         </main>
+        <Footer />
       </ClientShell>
     </>
   )

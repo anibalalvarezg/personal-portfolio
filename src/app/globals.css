@@ -34,7 +34,7 @@
   
   /* Fonts */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
   
   /* Animations */
   --animate-fade-in-up: fadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -60,72 +60,38 @@
 }
 
 :root {
+  color-scheme: light;
   --radius: 0.625rem;
-  --background: #0a0a0a;
-  --foreground: #e2e8f0;
-  --card: #0f172a;
-  --card-foreground: #e2e8f0;
-  --popover: #0f172a;
-  --popover-foreground: #e2e8f0;
-  --primary: #06b6d4;
-  --primary-foreground: #0a0a0a;
-  --secondary: #1e293b;
-  --secondary-foreground: #94a3b8;
-  --muted: #1e293b;
-  --muted-foreground: #94a3b8;
-  --accent: #06b6d4;
-  --accent-foreground: #0a0a0a;
-  --destructive: #ef4444;
-  --border: rgba(148, 163, 184, 0.1);
-  --input: rgba(148, 163, 184, 0.1);
-  --ring: #06b6d4;
-  --chart-1: #06b6d4;
-  --chart-2: #3b82f6;
-  --chart-3: #8b5cf6;
-  --chart-4: #f59e0b;
-  --chart-5: #10b981;
-  --sidebar: #0f172a;
-  --sidebar-foreground: #e2e8f0;
-  --sidebar-primary: #06b6d4;
-  --sidebar-primary-foreground: #0a0a0a;
-  --sidebar-accent: #1e293b;
-  --sidebar-accent-foreground: #e2e8f0;
-  --sidebar-border: rgba(148, 163, 184, 0.1);
-  --sidebar-ring: #06b6d4;
+  --background: #faf9f6;
+  --foreground: #222321;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: #275a45;
+  --primary-foreground: #ffffff;
+  --secondary: #eaeae4;
+  --secondary-foreground: #555953;
+  --muted: var(--secondary);
+  --muted-foreground: var(--secondary-foreground);
+  --accent: var(--primary);
+  --accent-foreground: var(--primary-foreground);
+  --destructive: #b42318;
+  --border: #dcded7;
+  --input: var(--border);
+  --ring: var(--primary);
 }
 
 .dark {
-  --background: #0a0a0a;
-  --foreground: #e2e8f0;
-  --card: #0f172a;
-  --card-foreground: #e2e8f0;
-  --popover: #0f172a;
-  --popover-foreground: #e2e8f0;
-  --primary: #06b6d4;
-  --primary-foreground: #0a0a0a;
-  --secondary: #1e293b;
-  --secondary-foreground: #94a3b8;
-  --muted: #1e293b;
-  --muted-foreground: #94a3b8;
-  --accent: #06b6d4;
-  --accent-foreground: #0a0a0a;
-  --destructive: #ef4444;
-  --border: rgba(148, 163, 184, 0.1);
-  --input: rgba(148, 163, 184, 0.1);
-  --ring: #06b6d4;
-  --chart-1: #06b6d4;
-  --chart-2: #3b82f6;
-  --chart-3: #8b5cf6;
-  --chart-4: #f59e0b;
-  --chart-5: #10b981;
-  --sidebar: #0f172a;
-  --sidebar-foreground: #e2e8f0;
-  --sidebar-primary: #06b6d4;
-  --sidebar-primary-foreground: #0a0a0a;
-  --sidebar-accent: #1e293b;
-  --sidebar-accent-foreground: #e2e8f0;
-  --sidebar-border: rgba(148, 163, 184, 0.1);
-  --sidebar-ring: #06b6d4;
+  color-scheme: dark;
+  --background: #181a18;
+  --foreground: #f2f3ee;
+  --card: #222522;
+  --primary: #a6dbbe;
+  --primary-foreground: #13241b;
+  --secondary: #292d29;
+  --secondary-foreground: #b6beb6;
+  --border: #383e38;
 }
 
 @layer base {
@@ -134,6 +100,7 @@
   }
   
   html {
+    scroll-padding-top: 5rem;
     scroll-behavior: smooth;
   }
   
@@ -168,7 +135,7 @@
   
   /* Selection */
   ::selection {
-    background: rgba(6, 182, 212, 0.3);
+    background: var(--muted);
     color: var(--foreground);
   }
   
@@ -315,4 +282,58 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+}
+
+main h1, main h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.045em;
+}
+
+main h1 {
+  color: var(--primary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-mountain-profile {
+    animation: mountain-profile-in 480ms ease-out var(--profile-delay) both;
+  }
+
+  .hero-mountain-ridges {
+    animation: mountain-ridge-drift 5s ease-in-out 1s infinite alternate;
+  }
+
+  .hero-mountain-sun {
+    animation:
+      mountain-sunrise 1.4s cubic-bezier(0.2, 0.75, 0.3, 1) both,
+      mountain-sun-drift 4s ease-in-out 1.4s infinite alternate;
+    transition: translate 550ms ease-out;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-mountain:hover .hero-mountain-sun {
+    translate: 0 -12px;
+  }
+}
+
+@keyframes mountain-profile-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes mountain-sunrise {
+  from { transform: translateY(80px); opacity: 0; }
+  35% { opacity: 1; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes mountain-ridge-drift {
+  from { transform: translateY(0); }
+  to { transform: translateY(-4px); }
+}
+
+@keyframes mountain-sun-drift {
+  from { transform: translateY(0); }
+  to { transform: translateY(-14px); }
 }

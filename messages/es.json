@@ -2,7 +2,7 @@
   "nav": {
     "projects": "Proyectos",
     "publications": "Publicaciones",
-    "skills": "Tech Stack",
+    "skills": "Tecnologías",
     "experience": "Experiencia",
     "about": "Sobre mí",
     "contact": "Contacto",
@@ -11,29 +11,33 @@
     "closeMenu": "Cerrar menú"
   },
   "hero": {
+    "focus": "En MyHotel desarrollo las pantallas donde los hoteles leen las opiniones de sus huéspedes. También escribí el sistema que recoge esas reseñas de distintos sitios de viajes.",
     "title": "Ingeniero Civil en Informática",
     "ctaCv": "Descargar CV",
-    "ctaProjects": "Ver Proyectos",
+    "ctaProjects": "Ver proyectos",
     "scrollDown": "Desplazar hacia abajo"
   },
   "about": {
     "title": "Sobre mí",
     "educationTitle": "Educación",
     "interestsTitle": "Áreas de interés",
-    "summary": "Desarrollador frontend con background en data engineering. Especializado en construir aplicaciones SaaS escalables, sistemas de scraping distribuidos y dashboards en tiempo real. Diplomado en Data Science e IA (2025)."
+    "summary": "Empecé en telecomunicaciones, gestionando órdenes de servicio con Angular. En minería trabajé con datos en vivo. Hoy combino el frontend con el procesamiento de datos en Python.",
+    "languages": "Idiomas",
+    "proficiency": "Español nativo e inglés profesional."
   },
   "experience": {
-    "title": "Experiencia Profesional"
+    "title": "Experiencia"
   },
   "projects": {
-    "title": "Proyectos Destacados",
+    "title": "Proyectos",
     "highlights": "Highlights"
   },
   "publications": {
-    "title": "Publicaciones"
+    "title": "Publicaciones",
+    "intro": "¿Cómo dividir una ciudad en zonas para gestionar un sistema de bicicletas públicas? Esa fue la pregunta que investigamos en estos dos trabajos."
   },
   "skills": {
-    "title": "Tech Stack",
+    "title": "Tecnologías",
     "otherTitle": "Otras tecnologías"
   },
   "education": {
@@ -64,6 +68,7 @@
     "english": "Cambiar a inglés"
   },
   "footer": {
+    "backToTop": "Volver arriba",
     "navigation": "Navegación",
     "social": "Redes sociales",
     "summary": "Desarrollador frontend especializado en construir aplicaciones SaaS escalables y sistemas de scraping distribuidos.",
