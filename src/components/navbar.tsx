@@ -1,24 +1,29 @@
 "use client"
 
 import { useRef, useState } from "react"
-import { Menu, X } from "lucide-react"
+import { useTheme } from "next-themes"
+import { Menu, Moon, Sun, X } from "lucide-react"
 import { useI18n } from "@/lib/i18n"
 import { useActiveSection } from "@/hooks/use-active-section"
 import { LanguageToggle } from "./language-toggle"
 
+const sections = [
+  { id: "proyectos", key: "nav.projects" },
+  { id: "publicaciones", key: "nav.publications" },
+  { id: "skills", key: "nav.skills" },
+  { id: "experiencia", key: "nav.experience" },
+  { id: "sobre-mi", key: "nav.about" },
+  { id: "contacto", key: "nav.contact" },
+]
+const sectionIds = sections.map(({ id }) => id)
+
 export function Navbar() {
   const { t } = useI18n()
+  const { setTheme, resolvedTheme } = useTheme()
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButton = useRef<HTMLButtonElement>(null)
-  const links = [
-    { id: "proyectos", label: t("nav.projects") },
-    { id: "publicaciones", label: t("nav.publications") },
-    { id: "skills", label: t("nav.skills") },
-    { id: "experiencia", label: t("nav.experience") },
-    { id: "sobre-mi", label: t("nav.about") },
-    { id: "contacto", label: t("nav.contact") },
-  ]
-  const active = useActiveSection(links.map(({ id }) => id))
+  const links = sections.map(({ id, key }) => ({ id, label: t(key) }))
+  const active = useActiveSection(sectionIds)
 
   const renderLinks = () => links.map(({ id, label }) => (
     <a
@@ -49,6 +54,20 @@ export function Navbar() {
         </a>
         <div className="hidden gap-1 lg:flex">{renderLinks()}</div>
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            className="grid size-11 place-items-center rounded-md text-primary hover:bg-muted"
+            onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+          >
+            <span className="dark:hidden">
+              <Moon size={19} aria-hidden />
+              <span className="sr-only">{t("theme.dark")}</span>
+            </span>
+            <span className="hidden dark:block">
+              <Sun size={19} aria-hidden />
+              <span className="sr-only">{t("theme.light")}</span>
+            </span>
+          </button>
           <LanguageToggle />
           <button
             ref={menuButton}

@@ -48,9 +48,9 @@ export const professionalExperienceEn = [
 export const educationDataEn = [
   {
     institution: "Pontifical Catholic University of Valparaíso",
-    degree: "Diploma in Data Science, Artificial Intelligence",
+    degree: "Diploma in Data Science and Artificial Intelligence",
     period: "2025",
-    description: "Machine Learning, Artificial Intelligence, Deep Learning (VERSION 24)"
+    description: "Machine Learning, Artificial Intelligence, Deep Learning"
   },
   {
     institution: "Pontifical Catholic University of Valparaíso",

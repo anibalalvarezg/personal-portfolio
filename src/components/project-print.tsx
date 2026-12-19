@@ -1,7 +1,7 @@
 function Hotel() {
   return (
     <>
-      <circle cx="148" cy="36" r="22" stroke="none" fill="#e56c42" />
+      <circle cx="148" cy="36" r="22" stroke="none" className="fill-[#e56c42] dark:fill-[#ffdfa0]" />
       <path fill="var(--background)" d="M34 112V52H63V29H137V52H166V112Z" />
       <path d="M31 48H63M137 48H169M63 112V29H59V25H141V29H137V112M63 29H137M78 25V18H122V25M100 18V5L116 9L100 13" />
       {[37, 56, 75].map(y => (
@@ -24,7 +24,7 @@ function Hotel() {
 function Truck() {
   return (
     <>
-      <circle cx="53" cy="33" r="22" fill="#e56c42" stroke="none" />
+      <circle cx="53" cy="33" r="22" className="fill-[#e56c42] dark:fill-[#ffdfa0]" stroke="none" />
       <path d="M5 70L39 43L53 51L85 23L102 40L115 33L130 49L153 35L196 69M8 74L40 49L51 56M58 53L84 29L73 45M153 40L190 70" />
       <path fill="var(--background)" d="M21 49H119L131 40H169V46H137L123 78H49Z" />
       <path d="M27 55H126L117 72H45M49 78V92H171V76H162L155 52H136M135 57H151L155 72H129ZM144 57V72M125 76H163M166 80V88M161 80V88M156 80V88" />
@@ -43,7 +43,7 @@ function Truck() {
 function Tower() {
   return (
     <>
-      <circle cx="100" cy="30" r="7" fill="#e56c42" stroke="none" />
+      <circle cx="100" cy="30" r="7" className="fill-[#e56c42] dark:fill-[#ffdfa0]" stroke="none" />
       {[15, 23, 31, 39].map(r => (
         <path key={r} d={`M${100-r*.8} ${30-r*.6}a${r} ${r} 0 0 0 0 ${r*1.2}M${100+r*.8} ${30-r*.6}a${r} ${r} 0 0 1 0 ${r*1.2}`} />
       ))}
@@ -56,8 +56,33 @@ function Tower() {
   )
 }
 
+function Bicycle() {
+  return (
+    <>
+      <circle cx="72" cy="34" r="22" stroke="none" className="fill-[#e56c42] dark:fill-[#ffdfa0]" />
+      {[48, 151].map(x => (
+        <g key={x} transform={`translate(${x} 81)`}>
+          <circle r="31" strokeWidth="2.5" />
+          <circle r="28" />
+          {Array.from({ length: 10 }, (_, i) => (
+            <path key={i} d="M0 -28V28" transform={`rotate(${i * 18})`} strokeWidth=".7" />
+          ))}
+          <circle r="3" fill="currentColor" />
+        </g>
+      ))}
+      <g strokeWidth="3" strokeLinecap="round">
+        <path d="M48 81L80 42L96 85L48 81ZM96 85L136 46L80 42L75 30M151 81L130 23H119Q110 23 115 29" />
+        <path d="M64 28H85L73 31H65Z" fill="currentColor" />
+      </g>
+      <path d="M17 45H65L69 49H17ZM23 49L48 81L57 49M140 27H174L169 44H146ZM147 28L151 44M156 28L157 44M165 28L163 44M143 35H171" />
+      <circle cx="96" cy="85" r="9" fill="var(--background)" strokeWidth="2" />
+      <path d="M85 73H94M90 73L102 97H107M97 97H102M48 85L96 94" strokeWidth="2" />
+    </>
+  )
+}
+
 export function ProjectPrint({ id }: { id: string }) {
-  const Scene = { "myhotel-scraping": Hotel, "miningtag-dashboards": Truck, "readiness-bff": Tower }[id]
+  const Scene = { bicycle: Bicycle, "myhotel-scraping": Hotel, "miningtag-dashboards": Truck, "readiness-bff": Tower }[id]
   if (!Scene) return null
 
   return (

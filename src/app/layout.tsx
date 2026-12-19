@@ -90,8 +90,12 @@ export default function RootLayout({
             </ReducedMotionProvider>
           </I18nProvider>
         </ThemeProvider>
-        <Analytics />
-        <SpeedInsights />
+        {process.env.VERCEL === "1" && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
       </body>
     </html>
   );

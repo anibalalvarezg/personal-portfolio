@@ -8,36 +8,21 @@ export function Experience() {
   const { t } = useI18n()
 
   return (
-    <section
-      id="experiencia"
-      className="py-12 md:py-16"
-      aria-labelledby="experience-heading"
-    >
-      <div className="max-w-6xl mx-auto px-6 lg:px-8">
-        {/* Section Header */}
-        <div
-          className="flex items-center gap-3 mb-8"
-        >
-          <h2 id="experience-heading" className="text-3xl md:text-4xl font-bold tracking-tight text-foreground">
-            {t("experience.title")}
-          </h2>
-        </div>
-
-        <div className="divide-y border-y">
-          {professionalExperience.map((exp) => (
-            <article key={exp.company} className="grid gap-4 py-7 sm:grid-cols-[1fr_2fr] sm:gap-8">
-              <div>
-                <h3 className="text-xl font-semibold">{exp.company}</h3>
-                <p className="mt-1 text-primary">{exp.role}</p>
-                <p className="mt-2 text-sm text-muted-foreground">{exp.period}</p>
-              </div>
-              <div className="max-w-prose space-y-3 leading-relaxed">
-                {exp.descriptions.map((description) => <p key={description}>{description}</p>)}
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
+    <section id="experiencia" aria-labelledby="experience-heading" className="mx-auto max-w-6xl px-6 py-12 lg:px-8">
+      <h2 id="experience-heading" className="mb-9 text-3xl md:text-4xl">{t("experience.title")}</h2>
+      <ol>
+        {professionalExperience.map(exp => (
+          <li key={exp.company} className="relative grid gap-3 pb-10 pl-7 last:pb-0 sm:grid-cols-[1fr_1.65fr] sm:gap-8 sm:pl-10 before:absolute before:top-3 before:left-1.5 before:h-full before:border-l before:border-primary/40 last:before:hidden">
+            <div>
+              <span aria-hidden className="absolute top-1 left-0 size-[13px] rounded-full border-2 border-primary bg-background ring-4 ring-background [li:first-child_&]:border-[#e56c42] [li:first-child_&]:bg-[#e56c42]" />
+              <p className="font-mono text-sm text-primary">{exp.period}</p>
+              <h3 className="mt-2 text-xl font-semibold">{exp.company}</h3>
+              <p className="mt-1 text-muted-foreground">{exp.role}</p>
+            </div>
+            <p className="max-w-prose leading-relaxed">{exp.descriptions.join(" ")}</p>
+          </li>
+        ))}
+      </ol>
     </section>
   )
 }

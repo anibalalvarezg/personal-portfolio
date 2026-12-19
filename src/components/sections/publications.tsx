@@ -1,5 +1,6 @@
 "use client"
 
+import { ProjectPrint } from "@/components/project-print"
 import { ArrowUpRight } from "lucide-react"
 import { useLocalizedData } from "@/lib/use-localized-data"
 import { useI18n } from "@/lib/i18n"
@@ -10,8 +11,13 @@ export function Publications() {
 
   return (
     <section id="publicaciones" aria-labelledby="publications-heading" className="mx-auto max-w-6xl px-6 py-12 lg:px-8">
-      <h2 id="publications-heading" className="mb-6 text-3xl md:text-4xl">{t("publications.title")}</h2>
-      <p className="mb-8 max-w-prose text-lg leading-relaxed">{t("publications.intro")}</p>
+      <div className="mb-8 grid grid-cols-[1fr_auto] items-center gap-4 md:gap-x-8">
+        <h2 id="publications-heading" className="text-3xl md:text-4xl">{t("publications.title")}</h2>
+        <div className="max-w-[23vw] md:row-span-2 [&>svg]:max-w-full">
+          <ProjectPrint id="bicycle" />
+        </div>
+        <p className="col-span-full max-w-xl text-lg leading-relaxed md:col-span-1">{t("publications.intro")}</p>
+      </div>
       <div className="grid gap-10 md:grid-cols-2 md:gap-16">
         {publicationsData.map(publication => (
           <article key={publication.link} className="border-t pt-5">

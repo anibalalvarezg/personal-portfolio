@@ -3,50 +3,41 @@
 import { useEffect, useState } from "react"
 
 export function useActiveSection(sectionIds: string[]) {
-  const [activeSection, setActiveSection] = useState<string>("")
+  const [activeSection, setActiveSection] = useState("")
 
   useEffect(() => {
-    const observers: IntersectionObserver[] = []
-    const visibleSections = new Map<string, number>()
+    const sections = sectionIds.map(id => document.getElementById(id))
+    let frame = 0
 
-    const handleIntersection = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          visibleSections.set(entry.target.id, entry.intersectionRatio)
-        } else {
-          visibleSections.delete(entry.target.id)
+    function update() {
+      frame = 0
+      // The final section can be too short to reach the navigation bar.
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+      const marker = Math.max(84, window.innerHeight * 0.22)
+      let active = ""
+      for (const section of sections) {
+        if (section && (atEnd || section.getBoundingClientRect().top <= marker)) {
+          active = section.id
         }
-      })
-
-      // Get the most visible section
-      let maxRatio = 0
-      let mostVisible = ""
-      visibleSections.forEach((ratio, id) => {
-        if (ratio > maxRatio) {
-          maxRatio = ratio
-          mostVisible = id
-        }
-      })
-
-      if (mostVisible) {
-        setActiveSection(mostVisible)
       }
+      setActiveSection(active)
     }
 
-    const observer = new IntersectionObserver(handleIntersection, {
-      rootMargin: "-20% 0px -60% 0px",
-      threshold: [0, 0.25, 0.5, 0.75, 1],
-    })
+    function scheduleUpdate() {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
 
-    sectionIds.forEach((id) => {
-      const element = document.getElementById(id)
-      if (element) observer.observe(element)
-    })
-
-    observers.push(observer)
+    const observer = new ResizeObserver(scheduleUpdate)
+    observer.observe(document.body)
+    window.addEventListener("scroll", scheduleUpdate, { passive: true })
+    window.addEventListener("resize", scheduleUpdate)
+    scheduleUpdate()
 
     return () => {
-      observers.forEach((obs) => obs.disconnect())
+      cancelAnimationFrame(frame)
+      observer.disconnect()
+      window.removeEventListener("scroll", scheduleUpdate)
+      window.removeEventListener("resize", scheduleUpdate)
     }
   }, [sectionIds])
 

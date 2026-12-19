@@ -48,7 +48,16 @@ export function Hero() {
         </div>
       </div>
       <svg viewBox="0 0 500 275" aria-hidden="true" className="hero-mountain overflow-hidden w-full max-w-md justify-self-center text-primary md:max-w-none">
-        <circle className="hero-mountain-sun" cx="365" cy="85" r="59" fill="#e56c42" />
+        <circle className="hero-mountain-sun dark:hidden" cx="365" cy="85" r="59" fill="#e56c42" />
+        <g className="hidden dark:block" fill="#ffdfa0">
+          <path className="hero-mountain-sun" d="M390 35a54 54 0 1 0 21 80 48 48 0 0 1-21-80Z" />
+          {[[36, 93], [77, 43], [103, 68], [155, 51], [184, 27], [216, 59],
+            [294, 26], [326, 55], [427, 78], [451, 34], [470, 107], [485, 64],
+          ].map(([x, y], i) => (
+            <path key={x} transform={`translate(${x} ${y}) scale(${i % 3 === 0 ? 1 : 0.45})`}
+              d="M0 -7Q.5 -.5 5 0Q.5 .5 0 7Q-.5 .5 -5 0Q-.5 -.5 0 -7" />
+          ))}
+        </g>
         <g className="hero-mountain-ridges" stroke="currentColor" strokeWidth="1.2" fill="var(--background)">
           {profiles.map((path, i) => (
             <path

@@ -21,7 +21,7 @@
     "title": "Sobre mí",
     "educationTitle": "Educación",
     "interestsTitle": "Áreas de interés",
-    "summary": "Empecé en telecomunicaciones, gestionando órdenes de servicio con Angular. En minería trabajé con datos en vivo. Hoy combino el frontend con el procesamiento de datos en Python.",
+    "summary": "Estudié informática en la Católica de Valparaíso. Además de desarrollar software, he investigado cómo organizar redes de bicicletas públicas. En 2025 volví a la universidad para profundizar en ciencia de datos.",
     "languages": "Idiomas",
     "proficiency": "Español nativo e inglés profesional."
   },
@@ -53,7 +53,10 @@
     "phone": "Llamar al {phone}",
     "github": "Ver perfil de GitHub en {url}",
     "getInTouch": "Ponte en contacto",
-    "available": "Disponible para nuevas oportunidades"
+    "available": "Disponible para nuevas oportunidades",
+    "copy": "Copiar correo",
+    "copied": "Correo copiado",
+    "manual": "Selecciona el correo y cópialo manualmente"
   },
   "cv": {
     "downloadButton": "Descargar CV",

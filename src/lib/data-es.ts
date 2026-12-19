@@ -48,13 +48,13 @@ export const professionalExperienceEs = [
 export const educationDataEs = [
   {
     institution: "Pontificia Universidad Católica de Valparaíso",
-    degree: "Diplomado Data Science, Inteligencia Artificial",
+    degree: "Diplomado en Ciencia de Datos e Inteligencia Artificial",
     period: "2025",
-    description: "Machine Learning, Inteligencia Artificial, Deep Learning (VERSIÓN 24)"
+    description: "Machine Learning, Inteligencia Artificial, Deep Learning"
   },
   {
     institution: "Pontificia Universidad Católica de Valparaíso",
-    degree: "Pregrado, Ingeniería Civil Informática",
+    degree: "Ingeniería Civil Informática",
     period: "2013 - 2018",
     description: ""
   }
@@ -144,7 +144,7 @@ export const skillsDataEs = {
     },
     {
       id: "data",
-      name: "Data & Herramientas",
+      name: "Datos y herramientas",
       skills: ["PostgreSQL", "MongoDB", "Git", "Jira"]
     }
   ],
