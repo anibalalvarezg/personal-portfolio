@@ -62,13 +62,13 @@
 :root {
   color-scheme: light;
   --radius: 0.625rem;
-  --background: #faf9f6;
+  --background: #f7f4ea;
   --foreground: #222321;
   --card: #ffffff;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
-  --primary: #275a45;
+  --primary: #163e32;
   --primary-foreground: #ffffff;
   --secondary: #eaeae4;
   --secondary-foreground: #555953;
@@ -77,14 +77,14 @@
   --accent: var(--primary);
   --accent-foreground: var(--primary-foreground);
   --destructive: #b42318;
-  --border: #dcded7;
+  --border: #c9c9bc;
   --input: var(--border);
   --ring: var(--primary);
 }
 
 .dark {
   color-scheme: dark;
-  --background: #181a18;
+  --background: #111d1b;
   --foreground: #f2f3ee;
   --card: #222522;
   --primary: #a6dbbe;
@@ -290,50 +290,190 @@ main h1, main h2 {
   letter-spacing: -0.045em;
 }
 
-main h1 {
+.cover {
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: clamp(2rem, 6vw, 7rem);
+}
+
+.cover h1 {
+  color: var(--primary);
+  font-family: "Times New Roman", "Liberation Serif", serif;
+  font-size: min(15.2vw, 19rem);
+  letter-spacing: -.062em;
+  word-spacing: normal;
+  text-align: center;
+  line-height: 1;
+  padding: .19em .05em .04em 0;
+  white-space: nowrap;
+}
+
+.cover em { letter-spacing: -.067em; }
+
+.landscape {
+  display: grid;
+  justify-items: center;
   color: var(--primary);
 }
 
+.andes {
+  width: 100%;
+  display: block;
+  max-width: none;
+}
+
+.dark .andes { color: #94b7a9; }
+
+main h2 {
+  font-size: clamp(2.4rem, 4.8vw, 4.4rem);
+  line-height: 1.06;
+  letter-spacing: -.055em;
+}
+
+@media (max-width: 700px) {
+  .cover h1 {
+    font-size: 29vw;
+    line-height: 1.02;
+    padding: .19em .05em .08em 0;
+  }
+  .cover em { display: block; }
+  .andes { width: 192%; }
+  .lookout { translate: -7% 0; }
+}
+
+.lookout { display: none; }
+
 @media (prefers-reduced-motion: no-preference) {
-  .hero-mountain-profile {
-    animation: mountain-profile-in 480ms ease-out var(--profile-delay) both;
+  .cover { --travel: 0; }
+  .cover h1 {
+    transform: translateY(calc(var(--travel) * -40%));
+    opacity: calc(1 - var(--travel) * 1.8);
   }
 
-  .hero-mountain-ridges {
-    animation: mountain-ridge-drift 5s ease-in-out 1s infinite alternate;
+  .andes { overflow: visible; }
+  .landscape { clip-path: inset(-100% 0 0); }
+  .celestial {
+    translate: 0 calc(-16% * var(--travel));
+    animation: sunrise 1.9s cubic-bezier(.22,.7,.19,1) backwards;
+  }
+  .condors {
+    translate: calc(var(--travel) * 22%) calc(var(--travel) * -30%);
+    animation: glide 3s ease-out both;
   }
 
-  .hero-mountain-sun {
-    animation:
-      mountain-sunrise 1.4s cubic-bezier(0.2, 0.75, 0.3, 1) both,
-      mountain-sun-drift 4s ease-in-out 1.4s infinite alternate;
-    transition: translate 550ms ease-out;
+  .ridge {
+    transform-origin: 50% 100%;
+    scale: calc(1 + var(--travel) * (.12 + var(--depth) * .065));
+    animation: ridge-in 1.25s cubic-bezier(.16,.78,.26,1) backwards;
+    animation-delay: calc(var(--depth) * 90ms);
+  }
+
+  .lookout {
+    display: block;
+    transform-origin: 50% 100%;
+    transform: translateY(calc(54% - 66% * var(--travel))) scale(1.12);
   }
 }
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .hero-mountain:hover .hero-mountain-sun {
-    translate: 0 -12px;
+@keyframes sunrise {
+  from { transform: translateY(105%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes ridge-in {
+  from { transform: translateY(92%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes glide {
+  from { opacity: 0; transform: translate(-120px,45px); }
+  40% { opacity: 0; }
+  to { opacity: 1; transform: translate(38px,-16px); }
+}
+
+.stamp {
+  --paper: #e6c47e;
+  --ink: #422e20;
+  --sun: #cd4124;
+  --background: var(--paper);
+  --punch: radial-gradient(circle at center, transparent 3px, black 3.6px);
+  mask: var(--punch) center top -7px / 14px 14px repeat-x,
+        var(--punch) center bottom -7px / 14px 14px repeat-x,
+        var(--punch) left -7px center / 14px 14px repeat-y,
+        var(--punch) right -7px center / 14px 14px repeat-y,
+        linear-gradient(black, black) center / calc(100% - 14px) calc(100% - 14px) no-repeat;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 13px;
+  margin-bottom: 1.6rem;
+}
+
+article:nth-child(2) .stamp {
+  --paper: #ea8661;
+  --ink: #3c211e;
+  --sun: #ffdf96;
+}
+
+article:nth-child(3) .stamp {
+  --paper: #aac9c0;
+  --ink: #153b37;
+  --sun: #c32d15;
+}
+
+.stamp > div {
+  border: 1px solid;
+  outline: 1px solid;
+  outline-offset: -5px;
+  padding: 5% 9% 7%;
+  text-align: center;
+}
+
+.stamp p {
+  font: italic clamp(1.6rem, 2.7vw, 2.4rem)/1.2 "Times New Roman", serif;
+  letter-spacing: -.05em;
+  margin-bottom: .35em;
+}
+
+.stamp svg {
+  color: inherit;
+  width: 100%;
+  margin-inline: auto;
+}
+.stamp svg circle[stroke="none"] { fill: var(--sun); }
+
+@media (min-width: 520px) and (max-width: 767px) {
+  #proyectos article { display: block; }
+  .stamp { float: left; width: 43%; margin: 0 1.5rem .6rem 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .stamp { transition: transform .35s ease; }
+  .stamp:hover { transform: rotate(-2deg) translateY(-5px); }
+  article:nth-child(2) .stamp:hover { transform: rotate(2deg) translateY(-5px); }
+}
+
+@media (min-width: 1024px) {
+  .index-spread {
+    display: grid;
+    grid-template-columns: 32% 1fr;
+    column-gap: 5%;
+  }
+  .index-spread h2 {
+    font-size: min(4.3vw, 3.8rem);
+    font-style: italic;
+    position: sticky;
+    top: 6rem;
+    align-self: start;
   }
 }
 
-@keyframes mountain-profile-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+#sobre-mi > div {
+  position: relative;
 }
-
-@keyframes mountain-sunrise {
-  from { transform: translateY(80px); opacity: 0; }
-  35% { opacity: 1; }
-  to { transform: translateY(0); opacity: 1; }
-}
-
-@keyframes mountain-ridge-drift {
-  from { transform: translateY(0); }
-  to { transform: translateY(-4px); }
-}
-
-@keyframes mountain-sun-drift {
-  from { transform: translateY(0); }
-  to { transform: translateY(-14px); }
+#sobre-mi > div::before {
+  content: "";
+  position: absolute;
+  top: -3rem;
+  inset-inline: 2rem;
+  border-top: 1px solid var(--border);
 }

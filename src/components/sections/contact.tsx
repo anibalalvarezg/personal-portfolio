@@ -1,5 +1,6 @@
 "use client"
 
+import { Postmark } from "@/components/postmark"
 import { useI18n } from "@/lib/i18n"
 import { useLocalizedData } from "@/lib/use-localized-data"
 import { useState } from "react"
@@ -14,12 +15,17 @@ export function Contact() {
   return (
     <section id="contacto" className="mt-10 bg-primary text-primary-foreground" aria-labelledby="contact-heading">
       <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8 lg:py-20">
-        <h2 id="contact-heading" className="text-3xl md:text-4xl">{t("contact.title")}</h2>
-        <p className="mt-3 mb-6">{t("contact.available")}</p>
+        <div className="mb-9 flex items-center justify-between gap-3">
+          <div>
+            <h2 id="contact-heading">{t("contact.title")}</h2>
+            <p className="mt-4 text-sm sm:text-base">{t("contact.available")}</p>
+          </div>
+          <Postmark />
+        </div>
         {email && (
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <a href={`mailto:${email}`} aria-label={t("contact.email", { email })}
-              className="text-[clamp(1rem,5.6vw,4rem)] tracking-[-0.05em] underline decoration-1 underline-offset-8 hover:decoration-2">
+              className="font-serif text-[clamp(1rem,6.8vw,4.7rem)] tracking-[-0.04em] underline decoration-1 underline-offset-8 hover:decoration-2">
               {email}
             </a>
             <button
