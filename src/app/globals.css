@@ -357,7 +357,7 @@ main h2 {
     animation: sunrise 1.9s cubic-bezier(.22,.7,.19,1) backwards;
   }
   .condors {
-    translate: calc(var(--travel) * 22%) calc(var(--travel) * -30%);
+    translate: calc(var(--travel) * 14%) calc(var(--travel) * -29%);
     animation: glide 3s ease-out both;
   }
 
@@ -476,4 +476,37 @@ article:nth-child(3) .stamp {
   top: -3rem;
   inset-inline: 2rem;
   border-top: 1px solid var(--border);
+}
+
+.cableway { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cableway {
+    display: block;
+    opacity: clamp(0, (var(--travel) - .12) * 6, 1);
+    animation: cable-ready 1.5s backwards;
+  }
+
+  .dark .cableway { stroke: #e9e6cb; }
+  .dark .carriage { color: #11231f; }
+
+  @supports (animation-timeline: view()) {
+    .stamp {
+      --tilt: -6deg;
+      animation: print-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 88%;
+    }
+    article:nth-child(2) .stamp { --tilt: 4deg; }
+    article:nth-child(3) .stamp { --tilt: -3deg; }
+  }
+}
+
+@keyframes cable-ready {
+  0%, 60% { opacity: 0; }
+}
+
+@keyframes print-settle {
+  from { translate: 0 2.5rem; rotate: var(--tilt); }
+  to { translate: 0 0; rotate: 0deg; }
 }

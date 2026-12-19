@@ -57,6 +57,25 @@ function drawAndes() {
 
 const layers = drawAndes()
 
+function CableCar() {
+  return (
+    <g className="cableway" stroke="currentColor" strokeWidth="3" strokeLinejoin="round">
+      <path d="M-16 -64Q768 216 1552 58" fill="none" />
+      <g className="gondola">
+        <g className="carriage" stroke="currentColor">
+          <path d="M-12 0H12" strokeWidth="6" strokeLinecap="round" />
+          <path d="M0 0L-7 14L0 25" strokeWidth="5" fill="none" />
+          <path d="M-33 31L-26 23H26L33 31Z" />
+          <path d="M-31 31H31L36 59L29 76Q0 82 -29 76L-36 59Z" fill="#ec542b" />
+          <path className="dark:fill-[#ffe1a3]" d="M-27 36H27L31 56H-31Z" fill="var(--background)" />
+          <path d="M-11 36V56M11 36V56M-33 62H33" />
+          <path d="M-24 70H-14M14 70H24" stroke="#ffdfa0" />
+        </g>
+      </g>
+    </g>
+  )
+}
+
 function Lookout() {
   return (
     <g className="lookout">
@@ -82,19 +101,53 @@ export function Andes() {
     const svg = scene.current
     const cover = svg?.closest<HTMLElement>(".cover")
     if (!svg || !cover) return
+    const gondola = svg.querySelector<SVGGElement>(".gondola")
     const motion = window.matchMedia("(prefers-reduced-motion: no-preference)")
     let frame = 0
     let previous = -1
+    let position = 0
+    let angle = 0
+    let angularSpeed = 0
+    let lastTime = 0
     let distance = 1
+    let lead = 0
+    let height = 0
 
-    function paint() {
+    function paint(time: number) {
       frame = 0
       if (!cover || !svg) return
 
-      const progress = Math.min(1, Math.max(0, window.scrollY / distance))
-      if (progress === previous) return
+      const progress = Math.min(1, Math.max(0, (window.scrollY - lead) / distance))
+      if (progress !== previous) {
+        cover.style.setProperty("--travel", progress.toFixed(4))
+      }
+
+      // Ease only the cabin, never the page. A damped spring settles the
+      // hanger after the user stops or reverses direction.
+      const dt = Math.min((time - lastTime) / 1000, 1 / 30)
+      lastTime = time
+      if (previous < 0 || progress < .12 || window.scrollY > distance + lead + height) {
+        position = progress
+        angle = angularSpeed = 0
+      }
       previous = progress
-      cover.style.setProperty("--travel", progress.toFixed(4))
+      const lag = progress - position
+      position += lag * (1 - Math.exp(-dt * 12))
+      const lean = Math.max(-8, Math.min(8, lag * 48))
+      angularSpeed += ((lean - angle) * 210 - angularSpeed * 16) * dt
+      angle += angularSpeed * dt
+      if (Math.abs(lag) > .0002 || Math.abs(angle) > .02 || Math.abs(angularSpeed) > .1) {
+        schedule()
+      } else {
+        position = progress
+        angle = angularSpeed = 0
+      }
+
+      // Evaluate the cable's quadratic Bézier so the hanger stays on the wire.
+      const t = .245 + position * .302
+      const x = -16 + 1568 * t
+      const y = -64 + 560 * t - 438 * t * t
+      gondola?.setAttribute("transform", `translate(${x} ${y}) rotate(${angle})`)
     }
 
     function schedule() {
@@ -102,7 +155,10 @@ export function Andes() {
     }
 
     function resize() {
-      distance = Math.max(1, (svg?.clientHeight ?? 0) * .88)
+      height = svg?.clientHeight ?? 0
+      const title = cover?.querySelector("h1")?.offsetHeight ?? 0
+      lead = Math.max(0, title - height * 1.04) * .22
+      distance = Math.max(1, title - lead)
       schedule()
     }
 
@@ -162,6 +218,7 @@ export function Andes() {
           {trees && <path d={trees} fill={i === 5 ? "currentColor" : `url(#ink-${i})`} />}
         </g>
       ))}
+      <CableCar />
       <Lookout />
     </svg>
   )
